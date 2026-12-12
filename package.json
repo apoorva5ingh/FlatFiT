@@ -43,5 +43,9 @@
     "prisma": "6.19.0",
     "tailwindcss": "4.1.14",
     "@tailwindcss/vite": "4.1.14"
+  },
+  "overrides": {
+    "motion-dom": "12.23.23",
+    "motion-utils": "12.23.6"
   }
 }
