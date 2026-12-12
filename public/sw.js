@@ -1,2 +1,19 @@
 // © 2026 Apoorva Deep Singh. All rights reserved.
-self.addEventListener('install',e=>e.waitUntil(caches.open('flatfit-shell-v2').then(c=>c.addAll(['/','/logo.svg','/manifest.webmanifest'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!=='flatfit-shell-v2').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api')||u.pathname.startsWith('/socket.io'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&(u.pathname.startsWith('/assets/')||e.request.mode==='navigate')){const copy=r.clone();caches.open('flatfit-shell-v2').then(c=>c.put(e.request.mode==='navigate'?'/':e.request,copy));}return r}).catch(()=>caches.match(e.request.mode==='navigate'?'/':e.request).then(r=>r||Response.error())))});
+const CACHE='flatfit-shell-v2';
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['/','/logo.svg','/manifest.webmanifest'])).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',event=>{
+  const url=new URL(event.request.url);
+  if(event.request.method!=='GET'||url.origin!==location.origin||url.pathname.startsWith('/api')||url.pathname.startsWith('/socket.io'))return;
+  event.respondWith(fetch(event.request).then(response=>{
+    if(response.ok&&(url.pathname.startsWith('/assets/')||event.request.mode==='navigate')){
+      const copy=response.clone();
+      caches.open(CACHE).then(cache=>cache.put(event.request.mode==='navigate'?'/':event.request,copy)).catch(()=>{});
+    }
+    return response;
+  }).catch(()=>caches.match(event.request.mode==='navigate'?'/':event.request).then(response=>response||Response.error())));
+});
