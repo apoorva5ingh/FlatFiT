@@ -1,0 +1,6 @@
+# © 2026 Apoorva Deep Singh. All rights reserved.
+node_modules/
+dist/
+.env
+.env.*
+!.env.example

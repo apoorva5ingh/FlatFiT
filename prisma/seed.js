@@ -1,0 +1,2 @@
+// © 2026 Apoorva Deep Singh. All rights reserved.
+import 'dotenv/config';import {PrismaClient} from '@prisma/client';import {demo} from '../shared.js';const db=new PrismaClient();try{if(process.argv.includes('--delete'))await db.user.deleteMany({where:{is_demo:true}});else for(const {id,age,is_demo,...profile} of demo)await db.user.upsert({where:{email:id+'@example.invalid'},update:{},create:{id,email:id+'@example.invalid',dob:new Date(Date.UTC(new Date().getUTCFullYear()-age,0,1)),verified:true,is_demo:true,profile:{create:profile}}});}finally{await db.$disconnect()}

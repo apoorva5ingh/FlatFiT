@@ -1,0 +1,21 @@
+# © 2026 Apoorva Deep Singh. All rights reserved.
+services:
+  - type: web
+    name: flatfit
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: flatfit-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+databases:
+  - name: flatfit-db
+    plan: free
+    region: singapore
