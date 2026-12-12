@@ -1,0 +1,18 @@
+{
+  "name": "FlaT-FiT",
+  "short_name": "FlaT-FiT",
+  "description": "Roommate matching, not dating.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f6ef",
+  "theme_color": "#176b61",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
